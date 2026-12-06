@@ -17,4 +17,10 @@ set(SDL_STATIC ON CACHE BOOL "" FORCE)
 add_subdirectory(库/SDL EXCLUDE_FROM_ALL)
 add_subdirectory(库/核心)
 
+# 正式可执行程序
 add_subdirectory(应用/跋涉至你)
+
+# 测试可执行程序
+if(PLOD2U_BUILD_TESTS)
+    add_subdirectory(应用/用例/渲染几何三角)
+endif()
