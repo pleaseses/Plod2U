@@ -23,4 +23,5 @@ add_subdirectory(应用/跋涉至你)
 # 测试可执行程序
 if(PLOD2U_BUILD_TESTS)
     add_subdirectory(应用/用例/渲染几何三角)
+    add_subdirectory(应用/用例/渲染纹理)
 endif()

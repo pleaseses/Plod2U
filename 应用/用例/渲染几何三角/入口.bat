@@ -4,7 +4,7 @@ cls
 echo "[xdbg-入口]正在运行 %~f0"
 cd ../../..
 
-set "构建目标=xexe_case_sampleimage"
+set "构建目标=xexe_case_geometry_triangle"
 set "二进制文件结果=临时_构建\应用\用例\渲染几何三角\Release\用例_渲染几何三角.exe"
 
 if exist 临时_构建 rmdir /s /q 临时_构建
