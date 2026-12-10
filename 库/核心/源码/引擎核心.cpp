@@ -1,0 +1,141 @@
+#include "引擎核心.h"
+
+引擎::引擎(int 横宽, int 纵高) {
+    窗口横宽 = 横宽;
+    窗口纵高 = 纵高;
+
+    窗口 = nullptr;
+    渲染器 = nullptr;
+    纹理 = nullptr;
+    表面 = nullptr;
+}
+
+void 引擎::初始化(SDL_TextureAccess 纹理类型)
+{
+    创建窗口();
+    添加渲染器();
+    添加纹理(纹理类型);
+}
+
+void 引擎::创建窗口(void)
+{
+    窗口 = SDL_CreateWindow("Plod2U", 窗口横宽, 窗口纵高, SDL_WINDOW_RESIZABLE);
+}
+
+void 引擎::添加渲染器(void)
+{
+    渲染器 = SDL_CreateRenderer(窗口, nullptr);
+}
+
+void 引擎::添加纹理(SDL_TextureAccess 类型)
+{
+    纹理 = SDL_CreateTexture(渲染器, SDL_PIXELFORMAT_RGBA8888, 类型, 窗口横宽, 窗口纵高);
+}
+
+void 引擎::退出(void)
+{
+    if (纹理 != nullptr) {
+        SDL_DestroyTexture(纹理);
+    }
+    if (渲染器 != nullptr) {
+        SDL_DestroyRenderer(渲染器);
+    }
+    if (窗口 != nullptr) {
+        SDL_DestroyWindow(窗口);
+    }
+    SDL_Log(SDL_GetError());
+    SDL_Quit();
+}
+
+void 引擎::更新自重载(void)
+{
+    return;
+}
+
+void 引擎::维持窗口(void)
+{
+    SDL_Event 事件 = {};
+    bool 继续循环 = true;
+
+    while (继续循环) {
+        while (SDL_PollEvent(&事件)) {
+            switch (事件.type) {
+                case SDL_EVENT_QUIT: {
+                    继续循环 = false;
+                    break;
+                }
+            }
+        }
+        更新自重载();
+    }
+    退出();
+}
+
+void 引擎::获取并锁定流动像素纹理(void)
+{
+    void* 纹理坐标 = nullptr;
+    int 内部行宽 = 0;
+    SDL_LockTexture(this->纹理, nullptr, &纹理坐标, &内部行宽);
+    this->纹理像素组 = 纹理像素缓冲区(纹理坐标, 内部行宽 / sizeof(Uint32));
+}
+
+void 引擎::申请静态像素组(void)
+{
+    void *像素区指针 = (Uint32 *)malloc(this->窗口纵高 * this->窗口横宽 * sizeof(Uint32));
+    this->纹理像素组 = 纹理像素缓冲区(像素区指针, this->窗口横宽);
+}
+
+void 引擎::释放静态像素组(void)
+{
+    free(this->纹理像素组.像素组);
+    this->纹理像素组.像素组 = nullptr;
+}
+
+void 引擎::解锁纹理(void)
+{
+    SDL_UnlockTexture(this->纹理);
+}
+
+void 引擎::更新纹理(void)
+{
+    if ((this->纹理像素组).像素组 == nullptr) {
+        SDL_Log("[错误]未初始化像素组,无法更新纹理");
+        return;
+    }
+    SDL_UpdateTexture(纹理, nullptr, (this->纹理像素组).像素组, 窗口横宽 * sizeof(Uint32));
+    SDL_RenderTexture(this->渲染器, this->纹理, nullptr, nullptr);
+}
+
+void 引擎::推送缓存到窗口(void)
+{
+    SDL_RenderPresent(渲染器);
+}
+
+void 引擎::输出缓存图(const char* 图像名称)
+{
+    SDL_Surface* 表面 = SDL_RenderReadPixels(渲染器, nullptr);
+    SDL_SavePNG(表面, 图像名称);
+}
+
+Uint32* 纹理像素缓冲区::operator[](int 纵坐标)
+{
+    return 像素组 + 纵坐标 * 内部实际单行元素个数;
+}
+
+int 转不超过255的整数(float 比例)
+{
+    return static_cast<int>(std::rint(比例 * 255.0f));
+}
+
+int 转整数颜色红绿蓝显(float 红, float 绿, float 蓝, float 显)
+{
+    return 转不超过255的整数(红) << 24 |
+        转不超过255的整数(绿) << 16 |
+        转不超过255的整数(蓝) << 8 |
+        转不超过255的整数(显);
+}
+
+void 纹理像素缓冲区::设置红绿栏显(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝, float 显)
+{
+    像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 显);
+}

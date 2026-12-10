@@ -1,6 +1,6 @@
 # ============ 源码 ============
 add_library(xlib_core STATIC
-    源码/启动.cpp
+    源码/引擎核心.cpp
 )
 
 target_include_directories(xlib_core
