@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "name": "C++",
+            "intelliSenseMode": "windows-msvc-x64",
+            "cppStandard": "c++20",
+            "includePath": [
+                "${default}",
+                "${workspaceFolder}/库/SDL/include"
+            ]
+        }
+    ],
+    "version": 4
+}

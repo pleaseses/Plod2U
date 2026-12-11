@@ -1,11 +1,12 @@
-#include "三维向量.h"
+export module 射线;
 
-class 射线 {
-    private:
+import 三维向量;
+
+export class 射线 {
+    public:
         三维向量 起点;
         三维向量 方向;
 
-    public:
         射线();
         射线(const 三维向量& 起点, const 三维向量&方向);
 

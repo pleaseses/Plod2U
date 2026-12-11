@@ -2,12 +2,16 @@
 add_executable(xexe_case_rayTracing
     启动.cpp
 )
+
 set_target_properties(xexe_case_rayTracing PROPERTIES OUTPUT_NAME "用例_光线追踪")
 
 target_include_directories(xexe_case_rayTracing
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/库/SDL
 )
+
+# 编译时严格告警。intellisense识别不了模块，不启用
+target_compile_options(xexe_case_rayTracing PRIVATE /W4 /analyze)
 
 # ============ 依赖 ============
 target_link_libraries(xexe_case_rayTracing

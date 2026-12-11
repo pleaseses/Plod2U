@@ -1,4 +1,9 @@
-#include "引擎核心.h"
+module;
+
+#include <cmath>
+#include <SDL3/SDL.h>
+
+module 引擎核心;
 
 引擎::引擎(int 横宽, int 纵高) {
     窗口横宽 = 横宽;
@@ -111,9 +116,9 @@ void 引擎::推送缓存到窗口(void)
     SDL_RenderPresent(渲染器);
 }
 
-void 引擎::输出缓存图(const char* 图像名称)
+void 引擎::获取表面并输出缓存图(const char* 图像名称)
 {
-    SDL_Surface* 表面 = SDL_RenderReadPixels(渲染器, nullptr);
+    表面 = SDL_RenderReadPixels(渲染器, nullptr);
     SDL_SavePNG(表面, 图像名称);
 }
 
@@ -122,12 +127,12 @@ Uint32* 纹理像素缓冲区::operator[](int 纵坐标)
     return 像素组 + 纵坐标 * 内部实际单行元素个数;
 }
 
-int 转不超过255的整数(float 比例)
+int 转不超过255的整数(double 比例)
 {
     return static_cast<int>(std::rint(比例 * 255.0f));
 }
 
-int 转整数颜色红绿蓝显(float 红, float 绿, float 蓝, float 显)
+int 转整数颜色红绿蓝显(double 红, double 绿, double 蓝, double 显)
 {
     return 转不超过255的整数(红) << 24 |
         转不超过255的整数(绿) << 16 |
@@ -135,7 +140,12 @@ int 转整数颜色红绿蓝显(float 红, float 绿, float 蓝, float 显)
         转不超过255的整数(显);
 }
 
-void 纹理像素缓冲区::设置红绿栏显(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝, float 显)
+void 纹理像素缓冲区::设置红绿蓝显(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝, double 显)
 {
     像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 显);
+}
+
+void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝)
+{
+    像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红绿蓝[0], 红绿蓝[1], 红绿蓝[2], 1.0);
 }

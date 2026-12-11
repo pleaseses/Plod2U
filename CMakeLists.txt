@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.10)
+cmake_minimum_required(VERSION 3.28)
 
 project(Plod2U VERSION 0.1 LANGUAGES CXX)
 

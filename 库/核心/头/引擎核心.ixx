@@ -1,7 +1,13 @@
+module;
+
 #include <cmath>
 #include <SDL3/SDL.h>
 
-class 纹理像素缓冲区
+export module 引擎核心;
+
+import 三维向量;
+
+export class 纹理像素缓冲区
 {
     private:
         int 内部实际单行元素个数;
@@ -20,10 +26,11 @@ class 纹理像素缓冲区
 
         Uint32* operator[](int 纵坐标);
 
-        void 设置红绿栏显(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝, float 显);
+        void 设置红绿蓝显(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝, double 显);
+        void 设置红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝);
 };
 
-struct 引擎
+export struct 引擎
 {
     private:
         void 创建窗口(void);
@@ -52,6 +59,6 @@ struct 引擎
 
         void 解锁纹理(void);
         void 更新纹理(void);
-        void 输出缓存图(const char* 图像名称="输出缓存图.png");
+        void 获取表面并输出缓存图(const char* 图像名称="获取表面并输出缓存图.png");
         void 推送缓存到窗口(void);
 };
