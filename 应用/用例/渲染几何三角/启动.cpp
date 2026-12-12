@@ -37,9 +37,9 @@ int main(int 参数一, char* 参数二[])
 
     SDL_RenderPresent(渲染器);
 
+    #ifndef PLOD2U_CODE_TESTS
     SDL_Event 事件 = {};
     bool 继续循环 = true;
-
     while (继续循环) {
         SDL_WaitEvent(&事件);
 
@@ -50,6 +50,7 @@ int main(int 参数一, char* 参数二[])
             }
         }
     }
+    #endif
 
     SDL_DestroySurface(表面);
     SDL_DestroyRenderer(渲染器);

@@ -41,12 +41,15 @@ void 引擎::退出(void)
 {
     if (纹理 != nullptr) {
         SDL_DestroyTexture(纹理);
+        纹理 = nullptr;
     }
     if (渲染器 != nullptr) {
         SDL_DestroyRenderer(渲染器);
+        渲染器 = nullptr;
     }
     if (窗口 != nullptr) {
         SDL_DestroyWindow(窗口);
+        窗口 = nullptr;
     }
     SDL_Log(SDL_GetError());
     SDL_Quit();
@@ -59,9 +62,15 @@ void 引擎::更新自重载(void)
 
 void 引擎::维持窗口(void)
 {
+    #ifdef PLOD2U_CODE_TESTS
+        更新自重载();
+        退出();
+        return;
+    #endif
+
+    #ifndef PLOD2U_CODE_TESTS
     SDL_Event 事件 = {};
     bool 继续循环 = true;
-
     while (继续循环) {
         while (SDL_PollEvent(&事件)) {
             switch (事件.type) {
@@ -74,6 +83,8 @@ void 引擎::维持窗口(void)
         更新自重载();
     }
     退出();
+    return;
+    #endif
 }
 
 void 引擎::获取并锁定流动像素纹理(void)
@@ -96,12 +107,12 @@ void 引擎::释放静态像素组(void)
     this->纹理像素组.像素组 = nullptr;
 }
 
-void 引擎::解锁纹理(void)
+void 引擎::解锁纹理(void) const
 {
     SDL_UnlockTexture(this->纹理);
 }
 
-void 引擎::更新纹理(void)
+void 引擎::更新纹理(void) const
 {
     if ((this->纹理像素组).像素组 == nullptr) {
         SDL_Log("[错误]未初始化像素组,无法更新纹理");
@@ -111,7 +122,7 @@ void 引擎::更新纹理(void)
     SDL_RenderTexture(this->渲染器, this->纹理, nullptr, nullptr);
 }
 
-void 引擎::推送缓存到窗口(void)
+void 引擎::推送缓存到窗口(void) const
 {
     SDL_RenderPresent(渲染器);
 }
@@ -127,12 +138,12 @@ Uint32* 纹理像素缓冲区::operator[](int 纵坐标)
     return 像素组 + 纵坐标 * 内部实际单行元素个数;
 }
 
-int 转不超过255的整数(double 比例)
+static int 转不超过255的整数(double 比例)
 {
     return static_cast<int>(std::rint(比例 * 255.0f));
 }
 
-int 转整数颜色红绿蓝显(double 红, double 绿, double 蓝, double 显)
+static int 转整数颜色红绿蓝显(double 红, double 绿, double 蓝, double 显)
 {
     return 转不超过255的整数(红) << 24 |
         转不超过255的整数(绿) << 16 |
@@ -143,6 +154,11 @@ int 转整数颜色红绿蓝显(double 红, double 绿, double 蓝, double 显)
 void 纹理像素缓冲区::设置红绿蓝显(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝, double 显)
 {
     像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 显);
+}
+
+void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝)
+{
+    像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 1.0);
 }
 
 void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝)

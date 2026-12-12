@@ -20,10 +20,10 @@ export class 三维向量 {
         三维向量& operator*=(double 标量);
         三维向量& operator/=(double 标量);
 
-        double 平方和() const;
-        double 长度() const;
+        double 平方和(void) const;
+        double 长度(void) const;
 
-        void 转字符串(std::string& 字符串) const;
+        std::string 转字符串(void) const;
 };
 
 // 四则运算默认不操作参数

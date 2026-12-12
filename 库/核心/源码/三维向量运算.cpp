@@ -53,7 +53,7 @@ double& 三维向量::operator[](int 序号)
     return (*this) *= (1/标量);
 }
 
-double 三维向量::平方和() const
+double 三维向量::平方和(void) const
 {
     double 和 = 0;
     for (int 序号 = 0; 序号 < 3; 序号++) {
@@ -62,15 +62,14 @@ double 三维向量::平方和() const
     return 和;
 }
 
-double 三维向量::长度() const
+double 三维向量::长度(void) const
 {
     return std::sqrt(平方和());
 }
 
-void 三维向量::转字符串(std::string& 字符串) const
+std::string 三维向量::转字符串(void) const
 {
-    字符串 = std::format("{}{}{}", 分量[0], 分量[1], 分量[2]);
-    return;
+    return std::format("{}{}{}", 分量[0], 分量[1], 分量[2]);
 }
 
 三维向量 operator+(const 三维向量& 向量一, const 三维向量& 向量二)

@@ -15,4 +15,5 @@ cmake --build 临时_构建 --target %构建目标% --config Release --clean-fir
 echo ================ 运行 ================
 %二进制文件结果%
 
+REM 关闭 跋涉至你
 exit /b

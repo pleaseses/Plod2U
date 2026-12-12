@@ -11,7 +11,9 @@ target_include_directories(xexe_case_rayTracing
 )
 
 # 编译时严格告警。intellisense识别不了模块，不启用
-target_compile_options(xexe_case_rayTracing PRIVATE /W4 /analyze)
+target_compile_options(xexe_case_rayTracing PRIVATE /W4)
+
+add_test(NAME xtest_rayTracing COMMAND xexe_case_rayTracing)
 
 # ============ 依赖 ============
 target_link_libraries(xexe_case_rayTracing

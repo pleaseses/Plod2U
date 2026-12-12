@@ -9,6 +9,8 @@ target_include_directories(xexe_case_texture
         ${CMAKE_CURRENT_SOURCE_DIR}/库/SDL
 )
 
+add_test(NAME xtest_texture COMMAND xexe_case_texture)
+
 # ============ 依赖 ============
 target_link_libraries(xexe_case_texture
     PUBLIC

@@ -13,7 +13,7 @@ target_include_directories(xlib_core
 
 # 对外接口
 target_sources(xlib_core
-    PRIVATE
+    PUBLIC
     FILE_SET modules TYPE CXX_MODULES
     FILES
         头/引擎核心.ixx
@@ -23,7 +23,7 @@ target_sources(xlib_core
 )
 
 # 编译时严格告警。intellisense识别不了模块，不启用
-target_compile_options(xlib_core PRIVATE /W4 /analyze)
+target_compile_options(xlib_core PRIVATE /W4)
 
 # ============ 依赖 ============
 target_link_libraries(xlib_core

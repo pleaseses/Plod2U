@@ -27,6 +27,7 @@ export class 纹理像素缓冲区
         Uint32* operator[](int 纵坐标);
 
         void 设置红绿蓝显(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝, double 显);
+        void 设置红绿蓝(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝);
         void 设置红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝);
 };
 
@@ -57,8 +58,8 @@ export struct 引擎
         void 申请静态像素组(void);
         void 释放静态像素组(void);
 
-        void 解锁纹理(void);
-        void 更新纹理(void);
+        void 解锁纹理(void) const;
+        void 更新纹理(void) const;
         void 获取表面并输出缓存图(const char* 图像名称="获取表面并输出缓存图.png");
-        void 推送缓存到窗口(void);
+        void 推送缓存到窗口(void) const;
 };
