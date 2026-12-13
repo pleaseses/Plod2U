@@ -4,8 +4,8 @@ cls
 echo "[xdbg-入口]正在运行 %~f0"
 cd ../../..
 
-set "构建目标=xexe_case_rayTracing"
-set "二进制文件结果=临时_构建\应用\用例\光线追踪\Release\用例_光线追踪.exe"
+set "构建目标=xexe_imageCase_rayTracing"
+set "二进制文件结果=临时_构建\应用\图像用例\光线追踪\Release\图像用例_光线追踪.exe"
 
 if exist 临时_构建 rmdir /s /q 临时_构建
 if exist build rmdir /s /q build

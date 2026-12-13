@@ -10,7 +10,6 @@ module 引擎核心;
     窗口纵高 = 纵高;
 
     窗口 = nullptr;
-    渲染器 = nullptr;
     纹理 = nullptr;
     表面 = nullptr;
 }
@@ -35,12 +34,12 @@ void 引擎::创建窗口(void)
 
 void 引擎::添加渲染器(void)
 {
-    渲染器 = SDL_CreateRenderer(窗口, nullptr);
+    引擎渲染器.创建(窗口);
 }
 
 void 引擎::添加纹理(SDL_TextureAccess 类型)
 {
-    纹理 = SDL_CreateTexture(渲染器, SDL_PIXELFORMAT_RGBA8888, 类型, 窗口横宽, 窗口纵高);
+    纹理 = SDL_CreateTexture(获取引擎渲染器(), SDL_PIXELFORMAT_RGBA8888, 类型, 窗口横宽, 窗口纵高);
 }
 
 void 引擎::退出(void)
@@ -49,10 +48,7 @@ void 引擎::退出(void)
         SDL_DestroyTexture(纹理);
         纹理 = nullptr;
     }
-    if (渲染器 != nullptr) {
-        SDL_DestroyRenderer(渲染器);
-        渲染器 = nullptr;
-    }
+    引擎渲染器.销毁();
     if (窗口 != nullptr) {
         SDL_DestroyWindow(窗口);
         窗口 = nullptr;
@@ -103,14 +99,14 @@ int 引擎::获取窗口横宽(void) const
     return 窗口横宽;
 }
 
-SDL_Renderer* 引擎::获取渲染器(void) const
+SDL_Renderer* 引擎::获取引擎渲染器(void) const
 {
-    return this->渲染器;
+    return 引擎渲染器.获取();
 }
 
 SDL_Surface* 引擎::获取表面(void) const
 {
-    return this->表面;
+    return 表面;
 }
 
 void 引擎::获取并锁定流动像素纹理(void)
@@ -140,23 +136,45 @@ void 引擎::解锁纹理(void) const
 
 void 引擎::更新纹理使用纹理像素组(void) const
 {
-    if ((this->纹理像素组).像素组 == nullptr) {
+    if (纹理像素组.像素组 == nullptr) {
         SDL_Log("[错误]未初始化像素组,无法更新纹理使用纹理像素组");
         return;
     }
-    SDL_UpdateTexture(纹理, nullptr, (this->纹理像素组).像素组, 窗口横宽 * sizeof(Uint32));
-    SDL_RenderTexture(this->渲染器, this->纹理, nullptr, nullptr);
+    SDL_UpdateTexture(纹理, nullptr, 纹理像素组.像素组, 窗口横宽 * sizeof(Uint32));
+    SDL_RenderTexture(获取引擎渲染器(), 纹理, nullptr, nullptr);
 }
 
 void 引擎::推送缓存到窗口(void) const
 {
-    SDL_RenderPresent(渲染器);
+    SDL_RenderPresent(获取引擎渲染器());
 }
 
 void 引擎::获取表面并输出缓存图(const char* 图像名称)
 {
-    表面 = SDL_RenderReadPixels(渲染器, nullptr);
+    表面 = SDL_RenderReadPixels(获取引擎渲染器(), nullptr);
     SDL_SavePNG(表面, 图像名称);
+}
+
+
+void 引擎::绘制底色到缓存(单浮点颜色 底色) const
+{
+    引擎渲染器.绘制底色到缓存(底色);
+}
+
+void 引擎::绘制线条到缓存(float 宽度, 二维向量 点一, 二维向量 点二, 单浮点颜色 颜色) const
+{
+    // SDL中第二坐标正方向是向下的
+    二维向量 向上坐标系点一 = 二维向量{ 点一[0], float(窗口纵高) - 点一[1] };
+    二维向量 向上坐标系点二 = 二维向量{ 点二[0], float(窗口纵高) - 点二[1] };
+    引擎渲染器.绘制线条到缓存(宽度, 向上坐标系点一, 向上坐标系点二, 颜色);
+}
+
+void 引擎::绘制箭头到缓存(float 宽度, 二维向量 起点, 二维向量 终点, 单浮点颜色 颜色) const
+{
+    // SDL中第二坐标正方向是向下的
+    二维向量 向上坐标系起点 = 二维向量{ 起点[0], float(窗口纵高) - 起点[1] };
+    二维向量 向上坐标系终点 = 二维向量{ 终点[0], float(窗口纵高) - 终点[1] };
+    引擎渲染器.绘制箭头到缓存(宽度, 向上坐标系起点, 向上坐标系终点, 颜色);
 }
 
 Uint32* 纹理像素缓冲区::operator[](int 纵坐标)
@@ -164,12 +182,12 @@ Uint32* 纹理像素缓冲区::operator[](int 纵坐标)
     return 像素组 + 纵坐标 * 内部实际单行元素个数;
 }
 
-static int 转不超过255的整数(double 比例)
+static int 转不超过255的整数(float 比例)
 {
     return static_cast<int>(std::rint(比例 * 255.0f));
 }
 
-static int 转整数颜色红绿蓝显(double 红, double 绿, double 蓝, double 显)
+static int 转整数颜色红绿蓝显(float 红, float 绿, float 蓝, float 显)
 {
     return 转不超过255的整数(红) << 24 |
         转不超过255的整数(绿) << 16 |
@@ -177,16 +195,16 @@ static int 转整数颜色红绿蓝显(double 红, double 绿, double 蓝, doubl
         转不超过255的整数(显);
 }
 
-void 纹理像素缓冲区::设置红绿蓝显(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝, double 显)
+void 纹理像素缓冲区::设置红绿蓝显(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝, float 显)
 {
     像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 显);
 }
 
-void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝)
+void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝)
 {
     像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 1.0);
 }
-void 引擎::设置纹理像素组红绿蓝(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝)
+void 引擎::设置纹理像素组红绿蓝(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝)
 {
     纹理像素组.设置红绿蓝(纵坐标, 横坐标, 红, 绿, 蓝);
 }

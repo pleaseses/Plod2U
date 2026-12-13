@@ -12,5 +12,5 @@ export class 射线 {
         const 三维向量& 获取起点() const;
         const 三维向量& 获取方向() const;
 
-        三维向量 求已走(double 时刻) const;
+        三维向量 求已走(float 时刻) const;
 };

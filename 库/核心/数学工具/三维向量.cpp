@@ -7,19 +7,19 @@ module;
 module 三维向量;
 
 三维向量::三维向量(): 分量{0,0,0} {}
-三维向量::三维向量(double 分量一, double 分量二, double 分量三): 分量{分量一, 分量二, 分量三} {}
+三维向量::三维向量(float 分量一, float 分量二, float 分量三): 分量{分量一, 分量二, 分量三} {}
 
 三维向量 三维向量::operator-() const
 {
     return 三维向量(-分量[0], -分量[1], -分量[2]);
 }
 
-double 三维向量::operator[](int 序号) const
+float 三维向量::operator[](int 序号) const
 {
     return 分量[序号];
 }
 
-double& 三维向量::operator[](int 序号) 
+float& 三维向量::operator[](int 序号) 
 {
     return 分量[序号];
 }
@@ -40,7 +40,7 @@ double& 三维向量::operator[](int 序号)
     return *this;
 }
 
-三维向量& 三维向量::operator*=(double 标量)
+三维向量& 三维向量::operator*=(float 标量)
 {
     for (int 序号 = 0; 序号 < 3; 序号++) {
         分量[序号] *= 标量;
@@ -48,21 +48,21 @@ double& 三维向量::operator[](int 序号)
     return *this;
 }
 
-三维向量& 三维向量::operator/=(double 标量)
+三维向量& 三维向量::operator/=(float 标量)
 {
     return (*this) *= (1/标量);
 }
 
-double 三维向量::平方和(void) const
+float 三维向量::平方和(void) const
 {
-    double 和 = 0;
+    float 和 = 0;
     for (int 序号 = 0; 序号 < 3; 序号++) {
         和 += 分量[序号] * 分量[序号];
     }
     return 和;
 }
 
-double 三维向量::长度(void) const
+float 三维向量::长度(void) const
 {
     return std::sqrt(平方和());
 }
@@ -90,7 +90,7 @@ std::string 三维向量::转字符串(void) const
     );
 }
 
-三维向量 operator*(double 标量, const 三维向量& 向量)
+三维向量 operator*(float 标量, const 三维向量& 向量)
 {
     return 三维向量(
         标量 * 向量[0],
@@ -99,12 +99,12 @@ std::string 三维向量::转字符串(void) const
     );
 }
 
-三维向量 operator*(const 三维向量& 向量, double 标量)
+三维向量 operator*(const 三维向量& 向量, float 标量)
 {
     return 标量 * 向量;
 }
 
-三维向量 operator/(const 三维向量& 向量, double 标量)
+三维向量 operator/(const 三维向量& 向量, float 标量)
 {
     return 三维向量(
         向量[0] / 标量,
@@ -113,9 +113,9 @@ std::string 三维向量::转字符串(void) const
     );
 }
 
-double 点乘(const 三维向量& 向量一, const 三维向量& 向量二)
+float 点乘(const 三维向量& 向量一, const 三维向量& 向量二)
 {
-    double 和 = 0;
+    float 和 = 0;
     for (int 序号 = 0; 序号 < 3; 序号++) {
         和 += 向量一[序号] * 向量二[序号];
     }
@@ -133,7 +133,7 @@ double 点乘(const 三维向量& 向量一, const 三维向量& 向量二)
 
 三维向量 归一化(const 三维向量& 向量)
 {
-    double 长度 = 向量.长度();
+    float 长度 = 向量.长度();
     if (长度 == 0.0) {
         return 三维向量(0, 0, 0);
     }

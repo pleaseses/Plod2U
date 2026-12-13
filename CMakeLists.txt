@@ -18,10 +18,11 @@ if(PLOD2U_C_RUN_TESTS)
 endif()
 
 if(PLOD2U_C_BUILD_TESTS)
-    add_subdirectory(应用/用例/渲染几何三角)
-    add_subdirectory(应用/用例/渲染纹理)
-    add_subdirectory(应用/用例/光线追踪)
-    add_subdirectory(应用/用例/光线追踪视口示意图)
+    add_subdirectory(应用/图像用例/渲染几何三角)
+    add_subdirectory(应用/图像用例/渲染纹理)
+    add_subdirectory(应用/图像用例/光线追踪)
+    add_subdirectory(应用/图像用例/光线追踪视口示意图)
+    add_subdirectory(应用/单元测试/渲染器绘制)
 endif()
 
 

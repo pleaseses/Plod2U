@@ -12,7 +12,7 @@ const 三维向量& 射线::获取方向() const
     return 方向;
 }
 
-三维向量 射线::求已走(double 时刻) const
+三维向量 射线::求已走(float 时刻) const
 {
     return 起点 + 时刻 * 方向;
 }

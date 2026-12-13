@@ -2,9 +2,9 @@ chcp 65001
 REM 切换UTF-8以支持终端显示中文。
 cls
 echo "[xdbg-入口]正在运行 %~f0"
-cd ../..
+cd ..
 
-set "二进制文件结果=临时_构建\应用\用例\渲染几何三角\Release\用例_渲染几何三角.exe"
+set "二进制文件结果=临时_构建\应用\图像用例\渲染几何三角\Release\图像用例_渲染几何三角.exe"
 
 if exist 临时_构建 rmdir /s /q 临时_构建
 if exist 临时_测试结果 rmdir /s /q 临时_测试结果
@@ -20,5 +20,5 @@ cmake --build 临时_构建 --config Debug
 
 Microsoft.CodeCoverage.Console.exe collect --output 临时_测试结果/覆盖率.coverage ctest.exe --test-dir 临时_构建 -C Debug --output-on-failure
 
-REM 关闭 用例
+REM 关闭 图像用例
 exit /b
