@@ -10,7 +10,7 @@ set "二进制文件结果=临时_构建\应用\用例\渲染纹理\Release\用�
 if exist 临时_构建 rmdir /s /q 临时_构建
 if exist build rmdir /s /q build
 
-cmake -S . -B 临时_构建 -DPLOD2U_BUILD_TESTS=ON
+cmake -S . -B 临时_构建 -DPLOD2U_C_BUILD_TESTS=ON
 cmake --build 临时_构建 --target %构建目标% --config Release --clean-first
 
 echo ================ 运行 ================

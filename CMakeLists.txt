@@ -12,15 +12,18 @@ if(MSVC)
 endif()
 
 # 测试可执行程序
-if(PLOD2U_BUILD_TESTS)
-    add_compile_definitions(PLOD2U_CODE_TESTS)
-
+if(PLOD2U_C_RUN_TESTS)
+    add_compile_definitions(PLOD2U_RUN_TESTS)
     enable_testing()
+endif()
 
+if(PLOD2U_C_BUILD_TESTS)
     add_subdirectory(应用/用例/渲染几何三角)
     add_subdirectory(应用/用例/渲染纹理)
     add_subdirectory(应用/用例/光线追踪)
+    add_subdirectory(应用/用例/光线追踪视口示意图)
 endif()
+
 
 # 静态库
 set(SDL_SHARED OFF CACHE BOOL "" FORCE)

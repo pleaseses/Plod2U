@@ -15,6 +15,12 @@ module 引擎核心;
     表面 = nullptr;
 }
 
+void 引擎::初始化窗口和渲染器(void)
+{
+    创建窗口();
+    添加渲染器();
+}
+
 void 引擎::初始化(SDL_TextureAccess 纹理类型)
 {
     创建窗口();
@@ -62,13 +68,13 @@ void 引擎::更新自重载(void)
 
 void 引擎::维持窗口(void)
 {
-    #ifdef PLOD2U_CODE_TESTS
+    #ifdef PLOD2U_RUN_TESTS
         更新自重载();
         退出();
         return;
     #endif
 
-    #ifndef PLOD2U_CODE_TESTS
+    #ifndef PLOD2U_RUN_TESTS
     SDL_Event 事件 = {};
     bool 继续循环 = true;
     while (继续循环) {
@@ -87,6 +93,26 @@ void 引擎::维持窗口(void)
     #endif
 }
 
+int 引擎::获取窗口纵高(void) const
+{
+    return 窗口纵高;
+}
+
+int 引擎::获取窗口横宽(void) const
+{
+    return 窗口横宽;
+}
+
+SDL_Renderer* 引擎::获取渲染器(void) const
+{
+    return this->渲染器;
+}
+
+SDL_Surface* 引擎::获取表面(void) const
+{
+    return this->表面;
+}
+
 void 引擎::获取并锁定流动像素纹理(void)
 {
     void* 纹理坐标 = nullptr;
@@ -97,7 +123,7 @@ void 引擎::获取并锁定流动像素纹理(void)
 
 void 引擎::申请静态像素组(void)
 {
-    void *像素区指针 = (Uint32 *)malloc(this->窗口纵高 * this->窗口横宽 * sizeof(Uint32));
+    void *像素区指针 = (Uint32 *)malloc(sizeof(Uint32) * this->窗口纵高 * this->窗口横宽);
     this->纹理像素组 = 纹理像素缓冲区(像素区指针, this->窗口横宽);
 }
 
@@ -112,10 +138,10 @@ void 引擎::解锁纹理(void) const
     SDL_UnlockTexture(this->纹理);
 }
 
-void 引擎::更新纹理(void) const
+void 引擎::更新纹理使用纹理像素组(void) const
 {
     if ((this->纹理像素组).像素组 == nullptr) {
-        SDL_Log("[错误]未初始化像素组,无法更新纹理");
+        SDL_Log("[错误]未初始化像素组,无法更新纹理使用纹理像素组");
         return;
     }
     SDL_UpdateTexture(纹理, nullptr, (this->纹理像素组).像素组, 窗口横宽 * sizeof(Uint32));
@@ -160,8 +186,21 @@ void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, double
 {
     像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 1.0);
 }
+void 引擎::设置纹理像素组红绿蓝(int 纵坐标, int 横坐标, double 红, double 绿, double 蓝)
+{
+    纹理像素组.设置红绿蓝(纵坐标, 横坐标, 红, 绿, 蓝);
+}
 
 void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝)
 {
     像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红绿蓝[0], 红绿蓝[1], 红绿蓝[2], 1.0);
+}
+void 引擎::设置纹理像素组红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝)
+{
+    纹理像素组.设置红绿蓝(纵坐标, 横坐标, 红绿蓝);
+}
+
+int 纹理像素缓冲区::读取红绿蓝显(int 纵坐标, int 横坐标) const
+{
+    return 像素组[纵坐标 * 内部实际单行元素个数 + 横坐标];
 }

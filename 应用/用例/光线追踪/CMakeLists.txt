@@ -14,6 +14,7 @@ target_include_directories(xexe_case_rayTracing
 target_compile_options(xexe_case_rayTracing PRIVATE /W4)
 
 add_test(NAME xtest_rayTracing COMMAND xexe_case_rayTracing)
+set_tests_properties(xtest_rayTracing PROPERTIES WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 
 # ============ 依赖 ============
 target_link_libraries(xexe_case_rayTracing

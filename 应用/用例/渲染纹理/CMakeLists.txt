@@ -10,6 +10,7 @@ target_include_directories(xexe_case_texture
 )
 
 add_test(NAME xtest_texture COMMAND xexe_case_texture)
+set_tests_properties(xtest_texture PROPERTIES WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
 
 # ============ 依赖 ============
 target_link_libraries(xexe_case_texture

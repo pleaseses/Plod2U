@@ -1,9 +1,10 @@
 # ============ 源码 ============
 add_library(xlib_core STATIC
-    源码/引擎核心.cpp
-    源码/三维向量运算.cpp
-    源码/射线.cpp
-    源码/光线追踪.cpp
+    "源码/引擎核心.cpp"
+    "源码/三维向量运算.cpp"
+    "源码/射线.cpp"
+    "源码/光线追踪.cpp"
+    "源码/图片比较.cpp"
 )
 
 target_include_directories(xlib_core
@@ -16,11 +17,11 @@ target_sources(xlib_core
     PUBLIC
     FILE_SET modules TYPE CXX_MODULES
     FILES
-        头/引擎核心.ixx
-        头/三维向量.ixx
-        头/射线.ixx
-        头/光线追踪.ixx
-)
+        "头/引擎核心.ixx"
+        "头/三维向量.ixx"
+        "头/射线.ixx"
+        "头/光线追踪.ixx"
+        "头/图片比较.ixx")
 
 # 编译时严格告警。intellisense识别不了模块，不启用
 target_compile_options(xlib_core PRIVATE /W4)
