@@ -7,8 +7,7 @@ cd ../../..
 set "构建目标=xexe_imageCase_texture"
 set "二进制文件结果=临时_构建\应用\图像用例\渲染纹理\Release\图像用例_渲染纹理.exe"
 
-if exist 临时_构建 rmdir /s /q 临时_构建
-if exist build rmdir /s /q build
+call 应用/运行工具/配置临时目录.bat
 
 cmake -S . -B 临时_构建 -DPLOD2U_C_BUILD_TESTS=ON
 cmake --build 临时_构建 --target %构建目标% --config Release --clean-first

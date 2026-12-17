@@ -7,6 +7,7 @@ add_library(xlib_core STATIC
     "源码/光线追踪.cpp"
     "源码/图片比较.cpp"
     "源码/渲染器.cpp"
+    "源码/像素组.cpp"
 )
 
 target_include_directories(xlib_core
@@ -26,6 +27,7 @@ target_sources(xlib_core
         "头/光线追踪.ixx"
         "头/图片比较.ixx"
         "头/渲染器.ixx"
+        "头/像素组.ixx"
 )
 
 # 编译时严格告警。intellisense识别不了模块，不启用

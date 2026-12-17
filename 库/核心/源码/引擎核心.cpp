@@ -1,6 +1,8 @@
 module;
 
 #include <cmath>
+#include <cassert>
+
 #include <SDL3/SDL.h>
 
 module 引擎核心;
@@ -9,6 +11,7 @@ module 引擎核心;
     窗口横宽 = 横宽;
     窗口纵高 = 纵高;
 
+    纹理像素组 = 纹理像素缓冲区{};
     窗口 = nullptr;
     纹理 = nullptr;
     表面 = nullptr;
@@ -109,38 +112,21 @@ SDL_Surface* 引擎::获取表面(void) const
     return 表面;
 }
 
-void 引擎::获取并锁定流动像素纹理(void)
-{
-    void* 纹理坐标 = nullptr;
-    int 内部行宽 = 0;
-    SDL_LockTexture(this->纹理, nullptr, &纹理坐标, &内部行宽);
-    this->纹理像素组 = 纹理像素缓冲区(纹理坐标, 内部行宽 / sizeof(Uint32));
-}
-
-void 引擎::申请静态像素组(void)
-{
-    void *像素区指针 = (Uint32 *)malloc(sizeof(Uint32) * this->窗口纵高 * this->窗口横宽);
-    this->纹理像素组 = 纹理像素缓冲区(像素区指针, this->窗口横宽);
-}
-
-void 引擎::释放静态像素组(void)
-{
-    free(this->纹理像素组.像素组);
-    this->纹理像素组.像素组 = nullptr;
-}
+void 引擎::创建静止像素组(void) { 纹理像素组 = 纹理像素缓冲区(窗口纵高, 窗口横宽); }
+void 引擎::创建流动像素组并锁定纹理(void) { 纹理像素组 = 纹理像素缓冲区(纹理); }
 
 void 引擎::解锁纹理(void) const
 {
-    SDL_UnlockTexture(this->纹理);
+    SDL_UnlockTexture(纹理);
 }
 
-void 引擎::更新纹理使用纹理像素组(void) const
+void 引擎::更新纹理按照像素组(void) const
 {
-    if (纹理像素组.像素组 == nullptr) {
-        SDL_Log("[错误]未初始化像素组,无法更新纹理使用纹理像素组");
+    if (纹理像素组.为空()) {
+        SDL_Log("[错误]未初始化像素组,无法更新纹理按照像素组");
         return;
     }
-    SDL_UpdateTexture(纹理, nullptr, 纹理像素组.像素组, 窗口横宽 * sizeof(Uint32));
+    SDL_UpdateTexture(纹理, nullptr, 纹理像素组.获取元像素组指针(), 窗口横宽 * sizeof(Uint32));
     SDL_RenderTexture(获取引擎渲染器(), 纹理, nullptr, nullptr);
 }
 
@@ -154,7 +140,6 @@ void 引擎::获取表面并输出缓存图(const char* 图像名称)
     表面 = SDL_RenderReadPixels(获取引擎渲染器(), nullptr);
     SDL_SavePNG(表面, 图像名称);
 }
-
 
 void 引擎::绘制底色到缓存(单浮点颜色 底色) const
 {
@@ -177,48 +162,18 @@ void 引擎::绘制箭头到缓存(float 宽度, 二维向量 起点, 二维向�
     引擎渲染器.绘制箭头到缓存(宽度, 向上坐标系起点, 向上坐标系终点, 颜色);
 }
 
-Uint32* 纹理像素缓冲区::operator[](int 纵坐标)
+float 引擎::比较和已有输出图的相似度(const char* 图像路径) const
 {
-    return 像素组 + 纵坐标 * 内部实际单行元素个数;
+    SDL_Surface* 表面二 = SDL_LoadPNG(图像路径);
+    return 比较两个表面的相似度(获取表面(), 表面二);
 }
 
-static int 转不超过255的整数(float 比例)
-{
-    return static_cast<int>(std::rint(比例 * 255.0f));
-}
-
-static int 转整数颜色红绿蓝显(float 红, float 绿, float 蓝, float 显)
-{
-    return 转不超过255的整数(红) << 24 |
-        转不超过255的整数(绿) << 16 |
-        转不超过255的整数(蓝) << 8 |
-        转不超过255的整数(显);
-}
-
-void 纹理像素缓冲区::设置红绿蓝显(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝, float 显)
-{
-    像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 显);
-}
-
-void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝)
-{
-    像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红, 绿, 蓝, 1.0);
-}
 void 引擎::设置纹理像素组红绿蓝(int 纵坐标, int 横坐标, float 红, float 绿, float 蓝)
 {
     纹理像素组.设置红绿蓝(纵坐标, 横坐标, 红, 绿, 蓝);
 }
 
-void 纹理像素缓冲区::设置红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝)
-{
-    像素组[纵坐标 * 内部实际单行元素个数 + 横坐标] = 转整数颜色红绿蓝显(红绿蓝[0], 红绿蓝[1], 红绿蓝[2], 1.0);
-}
 void 引擎::设置纹理像素组红绿蓝(int 纵坐标, int 横坐标, 三维向量 红绿蓝)
 {
     纹理像素组.设置红绿蓝(纵坐标, 横坐标, 红绿蓝);
-}
-
-int 纹理像素缓冲区::读取红绿蓝显(int 纵坐标, int 横坐标) const
-{
-    return 像素组[纵坐标 * 内部实际单行元素个数 + 横坐标];
 }

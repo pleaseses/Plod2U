@@ -5,12 +5,7 @@ echo "[xdbg-入口]正在运行 %~f0"
 cd ..
 
 set "二进制文件结果=临时_构建\应用\图像用例\渲染几何三角\Release\图像用例_渲染几何三角.exe"
-
-if exist 临时_构建 rmdir /s /q 临时_构建
-if exist 临时_测试结果 rmdir /s /q 临时_测试结果
-mkdir 临时_测试结果
-if exist build rmdir /s /q build
-if exist out rmdir /s /q out
+call 运行工具/配置临时目录.bat
 
 REM 关闭遥测
 set DOTNET_COVERAGE_NOLOGO=1

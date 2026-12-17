@@ -9,7 +9,7 @@ export class 三维向量 {
         float 分量[3];
 
     public:
-        三维向量();
+        三维向量(void);
         三维向量(float 分量一, float 分量二, float 分量三);
 
         三维向量 operator-() const;
