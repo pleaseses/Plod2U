@@ -2,12 +2,27 @@ module;
 
 #include <cmath>
 #include <cassert>
+#include <cstdio>
+#include <string>
+#include <iostream>
+#include <mutex>
 
 #include <SDL3/SDL.h>
 
 module 引擎核心;
 
+void 记录日志(void* 用户数据, int 种类, SDL_LogPriority 优先级, const char* 内容)
+{
+    (void)用户数据;
+    (void)种类;
+    (void)优先级;
+    (void)内容;
+    std::cout << 内容 << std::endl;
+}
+
 引擎::引擎(int 横宽, int 纵高) {
+    SDL_SetLogOutputFunction(记录日志, nullptr);
+
     窗口横宽 = 横宽;
     窗口纵高 = 纵高;
 
@@ -65,31 +80,36 @@ void 引擎::更新自重载(void)
     return;
 }
 
-void 引擎::维持窗口(void)
+void 引擎::处理事件(SDL_Event* 事件指针, bool* 运营窗口)
 {
-    #ifdef PLOD2U_RUN_TESTS
-        更新自重载();
-        退出();
-        return;
-    #endif
+    while (SDL_PollEvent(事件指针)) {
+        switch (事件指针->type) {
+        case SDL_EVENT_QUIT: {
+            *运营窗口 = false;
+            break;
+        }
+        }
+    }
+}
 
-    #ifndef PLOD2U_RUN_TESTS
+void 引擎::运营窗口(void)
+{
+#ifdef PLOD2U_RUN_TESTS
+    更新自重载();
+    退出();
+    return;
+#endif
+
+#ifndef PLOD2U_RUN_TESTS
     SDL_Event 事件 = {};
     bool 继续循环 = true;
     while (继续循环) {
-        while (SDL_PollEvent(&事件)) {
-            switch (事件.type) {
-                case SDL_EVENT_QUIT: {
-                    继续循环 = false;
-                    break;
-                }
-            }
-        }
+        处理事件(&事件, &继续循环);
         更新自重载();
     }
     退出();
     return;
-    #endif
+#endif
 }
 
 int 引擎::获取窗口纵高(void) const
@@ -139,27 +159,6 @@ void 引擎::获取表面并输出缓存图(const char* 图像名称)
 {
     表面 = SDL_RenderReadPixels(获取引擎渲染器(), nullptr);
     SDL_SavePNG(表面, 图像名称);
-}
-
-void 引擎::绘制底色到缓存(单浮点颜色 底色) const
-{
-    引擎渲染器.绘制底色到缓存(底色);
-}
-
-void 引擎::绘制线条到缓存(float 宽度, 二维向量 点一, 二维向量 点二, 单浮点颜色 颜色) const
-{
-    // SDL中第二坐标正方向是向下的
-    二维向量 向上坐标系点一 = 二维向量{ 点一[0], float(窗口纵高) - 点一[1] };
-    二维向量 向上坐标系点二 = 二维向量{ 点二[0], float(窗口纵高) - 点二[1] };
-    引擎渲染器.绘制线条到缓存(宽度, 向上坐标系点一, 向上坐标系点二, 颜色);
-}
-
-void 引擎::绘制箭头到缓存(float 宽度, 二维向量 起点, 二维向量 终点, 单浮点颜色 颜色) const
-{
-    // SDL中第二坐标正方向是向下的
-    二维向量 向上坐标系起点 = 二维向量{ 起点[0], float(窗口纵高) - 起点[1] };
-    二维向量 向上坐标系终点 = 二维向量{ 终点[0], float(窗口纵高) - 终点[1] };
-    引擎渲染器.绘制箭头到缓存(宽度, 向上坐标系起点, 向上坐标系终点, 颜色);
 }
 
 float 引擎::比较和已有输出图的相似度(const char* 图像路径) const

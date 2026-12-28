@@ -23,6 +23,7 @@ if(PLOD2U_C_BUILD_TESTS)
     add_subdirectory(应用/图像用例/光线追踪)
     add_subdirectory(应用/图像用例/光线追踪视口示意图)
     add_subdirectory(应用/单元测试/渲染器绘制)
+    add_subdirectory(应用/单元测试/字符渲染)
 endif()
 
 
@@ -31,6 +32,7 @@ set(SDL_SHARED OFF CACHE BOOL "" FORCE)
 set(SDL_STATIC ON CACHE BOOL "" FORCE)
 add_subdirectory(库/SDL EXCLUDE_FROM_ALL)
 add_subdirectory(库/核心)
+add_subdirectory(库/字符)
 
 # 正式可执行程序
 add_subdirectory(应用/跋涉至你)

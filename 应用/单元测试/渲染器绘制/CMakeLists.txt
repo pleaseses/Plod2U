@@ -3,7 +3,7 @@ add_executable(xexe_uintTest_rendererPaint
     启动.cpp
 )
 
-set_target_properties(xexe_uintTest_rendererPaint PROPERTIES OUTPUT_NAME "图像用例_光线追踪")
+set_target_properties(xexe_uintTest_rendererPaint PROPERTIES OUTPUT_NAME "单元测试_渲染器绘制")
 
 target_include_directories(xexe_uintTest_rendererPaint
     PUBLIC

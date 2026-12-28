@@ -2,6 +2,7 @@ module;
 
 #include <cmath>
 #include <string>
+#include <sstream>
 #include <format>
 
 #include <SDL3/SDL.h>
@@ -71,7 +72,9 @@ float 二维向量::长度(void) const
 
 std::string 二维向量::转字符串(void) const
 {
-    return std::format("{}{}", 分量[0], 分量[1]);
+    std::ostringstream 输出流;
+    输出流 << "(" << 分量[0] << "," << 分量[1] << ")";
+    return 输出流.str();
 }
 
 二维向量 operator+(const 二维向量& 向量一, const 二维向量& 向量二)

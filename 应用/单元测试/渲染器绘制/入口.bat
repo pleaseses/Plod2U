@@ -4,8 +4,8 @@ cls
 echo "[xdbg-入口]正在运行 %~f0"
 cd ../../..
 
-set "构建目标=xexe_imageCase_rayTracing"
-set "二进制文件结果=临时_构建\应用\图像用例\光线追踪\Release\图像用例_光线追踪.exe"
+set "构建目标=xexe_uintTest_rendererPaint"
+set "二进制文件结果=临时_构建\应用\单元测试\渲染器绘制\Release\单元测试_渲染器绘制.exe"
 
 call 应用/运行工具/配置临时目录.bat
 

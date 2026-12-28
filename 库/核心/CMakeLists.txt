@@ -2,12 +2,14 @@
 add_library(xlib_core STATIC
     "数学工具/二维向量.cpp"
     "数学工具/三维向量.cpp"
+    "绘制数据/画布.cpp"
+    "绘制数据/渲染器.cpp"
     "源码/引擎核心.cpp"
     "源码/射线.cpp"
     "源码/光线追踪.cpp"
     "源码/图片比较.cpp"
-    "源码/渲染器.cpp"
     "源码/像素组.cpp"
+    "源码/创作引擎.cpp"
 )
 
 target_include_directories(xlib_core
@@ -22,6 +24,7 @@ target_sources(xlib_core
     FILES
         "头/二维向量.ixx"
         "头/三维向量.ixx"
+        "头/画布.ixx"
         "头/引擎核心.ixx"
         "头/射线.ixx"
         "头/光线追踪.ixx"
@@ -30,7 +33,7 @@ target_sources(xlib_core
         "头/像素组.ixx"
 )
 
-# 编译时严格告警。intellisense识别不了模块，不启用
+# 编译时严格告警
 target_compile_options(xlib_core PRIVATE /W4)
 
 # ============ 依赖 ============

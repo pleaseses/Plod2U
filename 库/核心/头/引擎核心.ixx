@@ -1,6 +1,7 @@
 module;
 
 #include <cmath>
+
 #include <SDL3/SDL.h>
 
 export module 引擎核心;
@@ -13,8 +14,6 @@ import 像素组;
 
 export struct 引擎
 {
-    private:
-
     public:
         int 窗口横宽;
         int 窗口纵高;
@@ -27,6 +26,7 @@ export struct 引擎
         void 创建窗口(void);
         void 添加渲染器(void);
         void 添加纹理(SDL_TextureAccess 类型);
+        virtual void 处理事件(SDL_Event* 事件指针, bool* 运营窗口);
         virtual void 更新自重载(void);
         void 退出(void);
         纹理像素缓冲区 纹理像素组;
@@ -39,7 +39,7 @@ export struct 引擎
 
         void 初始化窗口和渲染器(void);
         void 初始化(SDL_TextureAccess 纹理类型=SDL_TEXTUREACCESS_STREAMING);
-        void 维持窗口(void);
+        void 运营窗口(void);
 
         void 创建静止像素组(void);
         void 创建流动像素组并锁定纹理(void);
@@ -50,9 +50,21 @@ export struct 引擎
         void 获取表面并输出缓存图(const char* 图像名称="获取表面并输出缓存图.png");
         void 推送缓存到窗口(void) const;
 
-        void 绘制底色到缓存(单浮点颜色 底色 = { 1, 1, 1, 1 }) const;
         void 绘制线条到缓存(float 宽度, 二维向量 点一, 二维向量 点二, 单浮点颜色 颜色 = { 0, 0, 0, 1 }) const;
         void 绘制箭头到缓存(float 宽度, 二维向量 起点, 二维向量 终点, 单浮点颜色 颜色 = { 0, 0, 0, 1 }) const;
 
         float 比较和已有输出图的相似度(const char* 图像路径) const;
+};
+
+export class 创作引擎 : public 引擎
+{
+    private:
+        画布 活跃画布;
+
+    public:
+        using 引擎::引擎;
+
+        void 处理事件(SDL_Event* 事件指针, bool* 运营窗口);
+        void 绘制新点(SDL_Event* 事件指针);
+        void 处理键入(SDL_Event* 事件指针);
 };

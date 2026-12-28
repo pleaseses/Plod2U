@@ -2,6 +2,7 @@ module;
 
 #include <cmath>
 #include <string>
+#include <sstream>
 #include <format>
 
 module 三维向量;
@@ -69,7 +70,9 @@ float 三维向量::长度(void) const
 
 std::string 三维向量::转字符串(void) const
 {
-    return std::format("{}{}{}", 分量[0], 分量[1], 分量[2]);
+    std::ostringstream 输出流;
+    输出流 << "(" << 分量[0] << "," << 分量[1] << "," << 分量[2]  << ")";
+    return 输出流.str();
 }
 
 三维向量 operator+(const 三维向量& 向量一, const 三维向量& 向量二)
